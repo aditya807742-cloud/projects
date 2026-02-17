@@ -66,7 +66,7 @@ public class BankManager {
                     if (withdrawAccount == null) {
                         System.out.println("Account not found");
                     } else {
-                        System.out.println("Enter withdraw amount: ");
+                        System.out.println("Enter withdrawal amount: ");
                         double amount = scan.nextDouble();
                         withdrawAccount.withdraw(amount);
                     }
