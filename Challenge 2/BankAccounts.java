@@ -1,13 +1,19 @@
 
-class BankAccount{
+class BankAccounts{
     private String accountNumber;
     private String accountHolderName;
     private double balance;
     private String accountType;
 
-    public BankAccount(String accountNumber, String accountHolderName, String accountType){
+    public BankAccounts(String accountNumber, String accountHolderName, String accountType) {
+        this(accountNumber, accountHolderName, accountType, 0.0);
+    }
+
+    public BankAccounts(String accountNumber, String accountHolderName, String accountType, double balance){
+        
         this.accountNumber = accountNumber;
         this.accountHolderName = accountHolderName;
+
         if (accountType.equalsIgnoreCase("Savings") ||
             accountType.equalsIgnoreCase("Current")) {
                 this.accountType = accountType;
@@ -16,9 +22,13 @@ class BankAccount{
             System.out.println("Invalid account type! Default Savings");
             this.accountType = "Savings";
         }
-        this.balance = 0;
+        this.balance = balance;
     }
 
+    public String getAccountNumber() {
+        return accountNumber;
+    }
+    
     public void deposit(double amount){
         if (amount <= 0) {
             System.out.println("Invalid amount! Deposit must be more than 0.");
